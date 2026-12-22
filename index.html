@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amgad Tool | أداة محل الصيانة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F12;--panel:#161A20;--line:#313947;--accent:#D9A441;--accent2:#EBC06A;--text:#F1F3F6;--mute:#A8B0BD}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:17px/1.8 Cairo,Tahoma,sans-serif}
+main{max-width:900px;margin:auto;padding:0 20px}
+header{padding:72px 0 40px;text-align:center}
+h1{font-size:clamp(2.6rem,9vw,4.8rem);font-weight:800;line-height:1.2;direction:ltr}
+header p{color:var(--mute);font-size:1.2rem;max-width:34em;margin:8px auto 28px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+a.btn{padding:12px 28px;border-radius:8px;border:1px solid var(--accent);color:var(--accent2);text-decoration:none;font-weight:600}
+a.main{background:var(--accent);color:#171106;box-shadow:0 0 28px #d9a44166}
+a:hover{filter:brightness(1.15)}
+a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+small{display:block;color:var(--mute);margin-top:14px}
+h2{font-size:1.6rem;margin:40px 0 16px}
+dl{display:flex;flex-wrap:wrap;gap:16px}
+dl div{flex:1 1 250px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+dd{color:var(--mute)}
+dt{font-weight:800;color:var(--accent2)}
+ol{background:var(--panel);border-radius:8px;padding:20px 44px 20px 20px}
+footer{color:var(--mute);padding:48px 0 32px;font-size:.95rem}
+@media(max-width:600px){header{padding-top:40px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Amgad Tool</h1>
+  <p>برنامج ويندوز لمحلات صيانة الموبايل: الإعلانات والنقل والفحص ومتابعة شغل العملاء من مكان واحد.</p>
+  <div class="actions">
+    <a class="btn main" id="setup" href="#">تحميل البرنامج</a>
+    <a class="btn" id="portable" href="#">النسخة المحمولة</a>
+    <a class="btn" id="history" href="#">سجل الإصدارات</a>
+  </div>
+  <small id="ver">لويندوز 64 بت. محتاج ملف تفعيل.</small>
+</header>
+
+<h2>بيعمل إيه؟</h2>
+<dl>
+  <div><dt>إزالة الإعلانات</dt><dd>يعرض حزم الإعلانات المعروفة على الموبايل، وتعطّلها أو ترجّعها.</dd></div>
+  <div><dt>نقل ونسخ</dt><dd>نقل البيانات بين الأجهزة وعمل نسخة احتياطية.</dd></div>
+  <div><dt>فحص الجهاز</dt><dd>قراءة حالة البطارية وإصدار الفيرموير.</dd></div>
+  <div><dt>عرض الشاشة</dt><dd>شاشة موبايل العميل على الكمبيوتر.</dd></div>
+  <div><dt>شغل المحل</dt><dd>قايمة شغل بالتكلفة والمدفوع والمتبقي، وتقرير للعميل على واتساب.</dd></div>
+</dl>
+
+<h2>إزاي تبدأ</h2>
+<ol>
+  <li>نزّل البرنامج وسطّبه.</li>
+  <li>استورد ملف التفعيل.</li>
+  <li>فعّل «تصحيح USB» على الموبايل ووصّله بالكمبيوتر.</li>
+</ol>
+
+<footer>Amgad Tool</footer>
+</main>
+<script>
+// غيّر السطر ده بس: اسم حسابك / اسم ريبو الإصدارات (لازم يكون Public)
+const REPO = "amgadelmalt-sudo/amgadtool-releases";
+
+const page = `https://github.com/${REPO}/releases`;
+const $ = id => document.getElementById(id);
+["setup","portable","history"].forEach(id => $(id).href = page);
+
+fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(rel => {
+    const find = end => rel.assets.find(a => a.name.endsWith(end));
+    const s = find("-setup.exe"), p = find("-portable.zip");
+    if (s) $("setup").href = s.browser_download_url;
+    if (p) $("portable").href = p.browser_download_url;
+    $("ver").textContent = `الإصدار ${rel.tag_name.replace(/^v/,"")} لويندوز 64 بت. محتاج ملف تفعيل.`;
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
