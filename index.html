@@ -16,6 +16,8 @@ header p{color:var(--mute);font-size:1.2rem;max-width:34em;margin:8px auto 28px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 a.btn{padding:12px 28px;border-radius:8px;border:1px solid var(--accent);color:var(--accent2);text-decoration:none;font-weight:600}
 a.main{background:var(--accent);color:#171106;box-shadow:0 0 28px #d9a44166}
+a.btn[hidden]{display:none}
+ul{padding-right:20px;color:var(--mute)}
 a:hover{filter:brightness(1.15)}
 a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
 small{display:block;color:var(--mute);margin-top:14px}
@@ -36,8 +38,8 @@ footer{color:var(--mute);padding:48px 0 32px;font-size:.95rem}
   <p>برنامج ويندوز لمحلات صيانة الموبايل: الإعلانات والنقل والفحص ومتابعة شغل العملاء من مكان واحد.</p>
   <div class="actions">
     <a class="btn main" id="setup" href="https://github.com/amgadelmalt-sudo/amgadtool-releases/releases/download/v1.49.7/amgad-tool-1.49.7-setup.1.exe">تحميل البرنامج</a>
-    <a class="btn" id="portable" href="#">النسخة المحمولة</a>
-    <a class="btn" id="history" href="#">سجل الإصدارات</a>
+    <a class="btn" id="portable" href="#" hidden>النسخة المحمولة</a>
+    <a class="btn" id="history" href="#versions">سجل الإصدارات</a>
   </div>
   <small id="ver">لويندوز 64 بت. محتاج ملف تفعيل.</small>
 </header>
@@ -58,6 +60,13 @@ footer{color:var(--mute);padding:48px 0 32px;font-size:.95rem}
   <li>فعّل «تصحيح USB» على الموبايل ووصّله بالكمبيوتر.</li>
 </ol>
 
+<h2 id="versions">سجل الإصدارات</h2>
+<ul>
+  <li><b>1.49.7:</b> تقرير للعميل على واتساب من قايمة الشغل.</li>
+  <li><b>1.49.6:</b> إصلاح فتح صفحة الحزم وتحسين شكل الجداول.</li>
+  <li><b>1.49.5:</b> بروفايلات تعطيل الإعلانات، وبحث وتحديد متعدد.</li>
+</ul>
+
 <footer>Amgad Tool</footer>
 </main>
 <script>
@@ -66,7 +75,6 @@ const REPO = "amgadelmalt-sudo/amgadtool-releases";
 
 const page = `https://github.com/${REPO}/releases`;
 const $ = id => document.getElementById(id);
-["setup","portable","history"].forEach(id => $(id).href = page);
 // رابط تحميل مباشر احتياطي لو GitHub ما ردش
 $("setup").href = `${page}/download/v1.49.7/amgad-tool-1.49.7-setup.1.exe`;
 
@@ -76,7 +84,7 @@ fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
     const find = end => rel.assets.find(a => a.name.endsWith(end));
     const s = rel.assets.find(a => /-setup(\.\d+)?\.exe$/.test(a.name)), p = find("-portable.zip");
     if (s) $("setup").href = s.browser_download_url;
-    if (p) $("portable").href = p.browser_download_url;
+    if (p) { $("portable").href = p.browser_download_url; $("portable").hidden = false; }
     $("ver").textContent = `الإصدار ${rel.tag_name.replace(/^v/,"")} لويندوز 64 بت. محتاج ملف تفعيل.`;
   })
   .catch(() => {});
