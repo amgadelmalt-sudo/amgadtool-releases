@@ -72,7 +72,7 @@ fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(rel => {
     const find = end => rel.assets.find(a => a.name.endsWith(end));
-    const s = find("-setup.exe"), p = find("-portable.zip");
+    const s = rel.assets.find(a => /-setup(\.\d+)?\.exe$/.test(a.name)), p = find("-portable.zip");
     if (s) $("setup").href = s.browser_download_url;
     if (p) $("portable").href = p.browser_download_url;
     $("ver").textContent = `الإصدار ${rel.tag_name.replace(/^v/,"")} لويندوز 64 بت. محتاج ملف تفعيل.`;
