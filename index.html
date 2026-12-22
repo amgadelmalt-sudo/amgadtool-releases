@@ -35,7 +35,7 @@ footer{color:var(--mute);padding:48px 0 32px;font-size:.95rem}
   <h1>Amgad Tool</h1>
   <p>برنامج ويندوز لمحلات صيانة الموبايل: الإعلانات والنقل والفحص ومتابعة شغل العملاء من مكان واحد.</p>
   <div class="actions">
-    <a class="btn main" id="setup" href="#">تحميل البرنامج</a>
+    <a class="btn main" id="setup" href="https://github.com/amgadelmalt-sudo/amgadtool-releases/releases/download/v1.49.7/amgad-tool-1.49.7-setup.1.exe">تحميل البرنامج</a>
     <a class="btn" id="portable" href="#">النسخة المحمولة</a>
     <a class="btn" id="history" href="#">سجل الإصدارات</a>
   </div>
@@ -67,6 +67,8 @@ const REPO = "amgadelmalt-sudo/amgadtool-releases";
 const page = `https://github.com/${REPO}/releases`;
 const $ = id => document.getElementById(id);
 ["setup","portable","history"].forEach(id => $(id).href = page);
+// رابط تحميل مباشر احتياطي لو GitHub ما ردش
+$("setup").href = `${page}/download/v1.49.7/amgad-tool-1.49.7-setup.1.exe`;
 
 fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
   .then(r => r.ok ? r.json() : Promise.reject())
