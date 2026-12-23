@@ -1,7 +1,7 @@
 {
-  "Version": "1.49.9",
-  "Url": "https://github.com/amgadelmalt-sudo/amgadtool-releases/releases/download/v1.49.9/amgad-tool-1.49.9-setup.exe",
-  "Sha256": "3ffedd1cd8872f9f6ab0966c6b0c6e549a6c55266ba24fbac7d9c0d29f7d8cac",
+  "Version": "1.49.10",
+  "Url": "https://github.com/amgadelmalt-sudo/amgadtool-releases/releases/download/v1.49.10/amgad-tool-1.49.10-setup.exe",
+  "Sha256": "1a1dfb37b77bfa76d11e7933c321836d476ac217fbb6f6efc520802f50d97645",
   "MinVersion": "",
-  "Sig": "BZA4SzzbcvAtCy4zzP0pm+QLG8kAuuZ6OT6lPlKvp5mI3yK1lbO5zazCcfgwDH0M40sRicFWmMIwVH5qw/2g4ZLh5icOqeKHlx8ul+1IVFR5y7l8G+T7Gv8yE16bMlh/K+azEOc3ofviJwXzZYBQYmyuEknKsZq9Jy7JFl6s/Gr/xzTkGYbLSw8YAo2/m1OcQUTrTs/zNw5mOT15GKZ2tkWPxmU6QkhzTveMtFh5XOkcTcpIiC/fgvHZpNh11SPrL7FtBMLNdtLlegm0cV2lKmbOMqoagus4IC5gpAqOSglZGav2D/lau8GCSRBqpTnvf++dp84PPtGN+8r3ttXgRw=="
+  "Sig": "LuV4EWge74xVuTU4ZSX++3MPKYhWvVa6sOnNB00uGaqAeHDsR3Uz+wDyhCXB0Z8ncS4eo8MM0qU4WkJXLXL+47zQGSFvLhdFvQuf22/Aebw6YJGV3g+P1yi5pds6e1XiKAbO5Gelv1PFOQCM2FKnczU9I1bKt2DHb4uEhShL7KAH04ZO8rBfO2t2KgQUp6LUITMsM5dJCnRJM1HH6D72e53uFIMn2k1z442Vgtngb8vapTCUk6L+U6evOLZYbnzjdXcWP4AGnvrWVv/ZlQeEQ3bU2EmoUAhNNJGvwqFVSfB2KlE3IDIw7Z0RNrZ2WU5V7ZVqrPMwmqiaq+rS+PfhHA=="
 }
