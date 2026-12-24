@@ -3,89 +3,1193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0D0F12">
 <title>Amgad Tool | أداة محل الصيانة</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="description" content="برنامج ويندوز لمحلات صيانة الموبايل: إزالة الإعلانات، نقل ونسخ البيانات، فحص الجهاز، عرض الشاشة، ومتابعة شغل العملاء بتقرير واتساب من مكان واحد.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="Amgad Tool | أداة محل الصيانة">
+<meta property="og:description" content="برنامج ويندوز لمحلات صيانة الموبايل: الإعلانات والنقل والفحص وعرض الشاشة ومتابعة شغل العملاء من مكان واحد.">
+<meta property="og:url" content="https://amgadelmalt-sudo.github.io/amgadtool-releases/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Amgad Tool | أداة محل الصيانة">
+<meta name="twitter:description" content="برنامج ويندوز لمحلات صيانة الموبايل: الإعلانات والنقل والفحص وعرض الشاشة ومتابعة شغل العملاء من مكان واحد.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D9A441'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='38' fill='%23171106'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0D0F12;--panel:#161A20;--line:#313947;--accent:#D9A441;--accent2:#EBC06A;--text:#F1F3F6;--mute:#A8B0BD}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--text);font:17px/1.8 Cairo,Tahoma,sans-serif}
-main{max-width:900px;margin:auto;padding:0 20px}
-header{padding:72px 0 40px;text-align:center}
-h1{font-size:clamp(2.6rem,9vw,4.8rem);font-weight:800;line-height:1.2;direction:ltr}
-header p{color:var(--mute);font-size:1.2rem;max-width:34em;margin:8px auto 28px}
-.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-a.btn{padding:12px 28px;border-radius:8px;border:1px solid var(--accent);color:var(--accent2);text-decoration:none;font-weight:600}
-a.main{background:var(--accent);color:#171106;box-shadow:0 0 28px #d9a44166}
-a.btn[hidden]{display:none}
-ul{padding-right:20px;color:var(--mute)}
-a:hover{filter:brightness(1.15)}
-a:focus-visible{outline:3px solid var(--text);outline-offset:3px}
-small{display:block;color:var(--mute);margin-top:14px}
-h2{font-size:1.6rem;margin:40px 0 16px}
-dl{display:flex;flex-wrap:wrap;gap:16px}
-dl div{flex:1 1 250px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
-dd{color:var(--mute)}
-dt{font-weight:800;color:var(--accent2)}
-ol{background:var(--panel);border-radius:8px;padding:20px 44px 20px 20px}
-footer{color:var(--mute);padding:48px 0 32px;font-size:.95rem}
-@media(max-width:600px){header{padding-top:40px}}
+:root {
+  --bg: #0D0F12;
+  --panel: #151920;
+  --panel-2: #1B2029;
+  --line: #2A3240;
+  --line-soft: #222935;
+  --accent: #D9A441;
+  --accent-2: #EBC06A;
+  --accent-soft: rgba(217, 164, 65, 0.12);
+  --accent-line: rgba(217, 164, 65, 0.36);
+  --text: #F1F3F6;
+  --mute: #A8B0BD;
+  --mute-2: #8690A0;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --max-w: 960px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(680px 360px at 50% -110px, rgba(217, 164, 65, 0.16), transparent 72%),
+    var(--bg);
+  color: var(--text);
+  font: 17px/1.8 "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 16px;
+  background: var(--accent);
+  color: #171106;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 20;
+}
+.skip-link:focus {
+  inset-block-start: 12px;
+}
+
+.wrap {
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+a {
+  color: var(--accent-2);
+  transition: filter 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Topbar */
+.topbar {
+  border-block-end: 1px solid var(--line-soft);
+  background: rgba(13, 15, 18, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.05rem;
+  direction: ltr;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #171106;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  color: var(--mute);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.topnav a:hover {
+  color: var(--text);
+}
+
+/* Hero */
+.hero {
+  padding: 58px 0 38px;
+  text-align: center;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-block-end: 18px;
+}
+
+.pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  flex-shrink: 0;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  direction: ltr;
+  letter-spacing: -0.02em;
+}
+
+.hero-lead {
+  color: var(--mute);
+  font-size: clamp(1.05rem, 2.5vw, 1.24rem);
+  max-width: 34em;
+  margin: 14px auto 28px;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 215px;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-line);
+  background: var(--panel);
+  color: var(--accent-2);
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.btn small {
+  margin-block-start: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mute);
+  direction: ltr;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #171106;
+  box-shadow: 0 8px 30px rgba(217, 164, 65, 0.28);
+}
+
+.btn-primary small {
+  color: rgba(23, 17, 6, 0.8);
+}
+
+.hero-sublinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  justify-content: center;
+  margin-block-start: 16px;
+  font-size: 0.95rem;
+}
+
+.hero-sublinks a {
+  color: var(--mute);
+  text-decoration: none;
+  border-block-end: 1px solid transparent;
+  padding-block-end: 1px;
+}
+
+.hero-sublinks a:hover {
+  color: var(--accent-2);
+  border-block-end-color: var(--accent-line);
+}
+
+.hero-note {
+  color: var(--mute);
+  font-size: 0.92rem;
+  margin: 14px auto 0;
+  max-width: 42em;
+  text-wrap: balance;
+}
+
+/* Checksum drawer */
+.verify {
+  max-width: 680px;
+  margin: 22px auto 0;
+  text-align: start;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.verify summary {
+  cursor: pointer;
+  padding: 11px 16px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--mute);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.verify summary::-webkit-details-marker {
+  display: none;
+}
+
+.verify summary::after {
+  content: "+";
+  font-size: 1.15rem;
+  color: var(--accent-2);
+  line-height: 1;
+}
+
+.verify[open] summary::after {
+  content: "−";
+}
+
+.verify-body {
+  border-block-start: 1px solid var(--line-soft);
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.hash-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 6px;
+}
+
+.hash-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-size: 0.86rem;
+  color: var(--mute);
+}
+
+.hash-label strong {
+  color: var(--text);
+  direction: ltr;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.hash-code {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+  background: var(--bg);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.hash-code code {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--mute);
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  border-color: var(--accent-line);
+  color: var(--accent-2);
+}
+
+/* Sections */
+.section {
+  padding-block: 26px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-block-end: 18px;
+}
+
+.section h2 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.section-link {
+  font-size: 0.92rem;
+  color: var(--accent-2);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.section-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Features Grid (balanced 3 + [1 + 2] on desktop) */
+.features {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: start;
+}
+
+.card-featured {
+  grid-column: span 2;
+  background:
+    linear-gradient(135deg, rgba(217, 164, 65, 0.1), rgba(21, 25, 32, 0.95) 55%),
+    var(--panel);
+  border-color: var(--accent-line);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-2);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-2);
+  white-space: nowrap;
+}
+
+.card h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-block-start: 4px;
+}
+
+.card p {
+  color: var(--mute);
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+/* Optional screenshots gallery (shown automatically when configured in JS) */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.gallery figure {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery figcaption {
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  color: var(--mute);
+  text-align: start;
+}
+
+/* Steps panel */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  text-align: start;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: start;
+  gap: 12px;
+  text-align: start;
+}
+
+.step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-2);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  margin-block-start: 2px;
+}
+
+.step-text strong {
+  display: block;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.step-text span {
+  display: block;
+  color: var(--mute);
+  font-size: 0.94rem;
+}
+
+/* Activation callout */
+.activation {
+  margin-block-start: 18px;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  border: 1px solid var(--accent-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  text-align: start;
+}
+
+.activation-copy {
+  flex: 1 1 280px;
+}
+
+.activation-copy strong {
+  display: block;
+  color: var(--accent-2);
+  font-size: 1rem;
+  margin-block-end: 2px;
+}
+
+.activation-copy p {
+  color: var(--mute);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+
+.btn-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #171106;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.btn-contact:hover {
+  filter: brightness(1.08);
+}
+
+/* Changelog */
+.releases {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  text-align: start;
+}
+
+.release-item {
+  padding-block: 14px;
+  border-block-end: 1px solid var(--line-soft);
+  display: grid;
+  gap: 4px;
+}
+
+.release-item:first-child {
+  padding-block-start: 0;
+}
+
+.release-item:last-child {
+  padding-block-end: 0;
+  border-block-end: none;
+}
+
+.release-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.release-ver {
+  font-weight: 800;
+  color: var(--text);
+  direction: ltr;
+  font-size: 1.02rem;
+}
+
+.release-date {
+  color: var(--mute-2);
+  font-size: 0.86rem;
+}
+
+.release-item p {
+  color: var(--mute);
+  font-size: 0.96rem;
+}
+
+.release-note-muted {
+  color: var(--mute-2);
+  font-size: 0.9rem;
+  margin-block-start: 14px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--line-soft);
+}
+
+/* Footer */
+.footer {
+  margin-block-start: 36px;
+  border-block-start: 1px solid var(--line-soft);
+  padding-block: 24px 36px;
+  color: var(--mute);
+  font-size: 0.92rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: var(--mute);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--accent-2);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .card-featured {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    padding-block: 10px;
+    justify-content: center;
+  }
+  .topnav {
+    gap: 14px;
+    justify-content: center;
+  }
+  .hero {
+    padding-block: 42px 28px;
+  }
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn {
+    width: 100%;
+    min-width: 0;
+  }
+  .features {
+    grid-template-columns: 1fr;
+  }
+  .card-featured {
+    grid-column: span 1;
+  }
+  .panel {
+    padding: 18px;
+  }
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  a { transition: none; }
+}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <h1>Amgad Tool</h1>
-  <p>برنامج ويندوز لمحلات صيانة الموبايل: الإعلانات والنقل والفحص ومتابعة شغل العملاء من مكان واحد.</p>
-  <div class="actions">
-    <a class="btn main" id="setup" href="https://github.com/amgadelmalt-sudo/amgadtool-releases/releases/download/v1.49.7/amgad-tool-1.49.7-setup.1.exe">تحميل البرنامج</a>
-    <a class="btn" id="portable" href="#" hidden>النسخة المحمولة</a>
-    <a class="btn" id="history" href="#versions">سجل الإصدارات</a>
+<a class="skip-link" href="#content">تخطي للمحتوى</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>Amgad Tool</span>
+    </a>
+    <nav class="topnav" aria-label="التنقل السريع">
+      <a href="#features">المميزات</a>
+      <a href="#start">إزاي تبدأ</a>
+      <a href="#versions">الإصدارات</a>
+      <a id="nav-github" href="https://github.com/amgadelmalt-sudo/amgadtool-releases/releases" target="_blank" rel="noopener">GitHub</a>
+    </nav>
   </div>
-  <small id="ver">لويندوز 64 بت. محتاج ملف تفعيل.</small>
 </header>
 
-<h2>بيعمل إيه؟</h2>
-<dl>
-  <div><dt>إزالة الإعلانات</dt><dd>يعرض حزم الإعلانات المعروفة على الموبايل، وتعطّلها أو ترجّعها.</dd></div>
-  <div><dt>نقل ونسخ</dt><dd>نقل البيانات بين الأجهزة وعمل نسخة احتياطية.</dd></div>
-  <div><dt>فحص الجهاز</dt><dd>قراءة حالة البطارية وإصدار الفيرموير.</dd></div>
-  <div><dt>عرض الشاشة</dt><dd>شاشة موبايل العميل على الكمبيوتر.</dd></div>
-  <div><dt>شغل المحل</dt><dd>قايمة شغل بالتكلفة والمدفوع والمتبقي، وتقرير للعميل على واتساب.</dd></div>
-</dl>
+<main id="content" class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="pill">
+      <span class="pill-dot" aria-hidden="true"></span>
+      <span id="ver-pill">الإصدار 1.49.12 · ويندوز 64 بت · 24 ديسمبر 2026</span>
+    </div>
 
-<h2>إزاي تبدأ</h2>
-<ol>
-  <li>نزّل البرنامج وسطّبه.</li>
-  <li>استورد ملف التفعيل.</li>
-  <li>فعّل «تصحيح USB» على الموبايل ووصّله بالكمبيوتر.</li>
-</ol>
+    <h1 id="hero-title">Amgad Tool</h1>
+    <p class="hero-lead">برنامج ويندوز لمحلات صيانة الموبايل: الإعلانات والنقل والفحص وعرض الشاشة ومتابعة شغل العملاء من مكان واحد.</p>
 
-<h2 id="versions">سجل الإصدارات</h2>
-<ul>
-  <li><b>1.49.7:</b> تقرير للعميل على واتساب من قايمة الشغل.</li>
-  <li><b>1.49.6:</b> إصلاح فتح صفحة الحزم وتحسين شكل الجداول.</li>
-  <li><b>1.49.5:</b> بروفايلات تعطيل الإعلانات، وبحث وتحديد متعدد.</li>
-</ul>
+    <div class="actions">
+      <a class="btn btn-primary" id="setup" href="https://github.com/amgadelmalt-sudo/amgadtool-releases/releases/download/v1.49.12/amgad-tool-1.49.12-setup.exe">
+        تحميل البرنامج
+        <small id="setup-meta">Setup .exe · 243 MB</small>
+      </a>
+      <a class="btn" id="portable" href="https://github.com/amgadelmalt-sudo/amgadtool-releases/releases/download/v1.49.12/amgad-tool-1.49.12-portable.zip">
+        النسخة المحمولة
+        <small id="portable-meta">Portable .zip · 529 MB</small>
+      </a>
+    </div>
 
-<footer>Amgad Tool</footer>
+    <div class="hero-sublinks">
+      <a href="#versions">سجل الإصدارات ↓</a>
+      <a id="all-releases-link" href="https://github.com/amgadelmalt-sudo/amgadtool-releases/releases" target="_blank" rel="noopener">كل الإصدارات على GitHub ↗</a>
+    </div>
+
+    <p class="hero-note" id="ver">الإصدار 1.49.12 لويندوز 10 / 11 (64&nbsp;بت). البرنامج محتاج ملف تفعيل للعمل.</p>
+
+    <details class="verify" id="verify-box">
+      <summary>التحقق من سلامة الملفات (SHA-256)</summary>
+      <div class="verify-body">
+        <div class="hash-row">
+          <div class="hash-label">
+            <strong id="setup-filename">amgad-tool-1.49.12-setup.exe</strong>
+            <span>ملف التثبيت</span>
+          </div>
+          <div class="hash-code">
+            <code id="setup-hash">39f1f54f0ce2b687880fdf0e06c61612616e0b54339b87c0dfd26c5e67125107</code>
+            <button type="button" class="copy-btn" data-copy="setup-hash">نسخ</button>
+          </div>
+        </div>
+        <div class="hash-row">
+          <div class="hash-label">
+            <strong id="portable-filename">amgad-tool-1.49.12-portable.zip</strong>
+            <span>النسخة المحمولة</span>
+          </div>
+          <div class="hash-code">
+            <code id="portable-hash">f9178430bca5f94fece72d682eae90b89c4886f884069fa7d5306841284afdc4</code>
+            <button type="button" class="copy-btn" data-copy="portable-hash">نسخ</button>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="section-head">
+      <h2 id="features-title">بيعمل إيه؟</h2>
+    </div>
+    <ul class="features">
+      <li class="card">
+        <div class="card-top">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </span>
+        </div>
+        <h3>إزالة الإعلانات</h3>
+        <p>يعرض حزم الإعلانات المعروفة على الموبايل، وتقدر تعطّلها أو ترجّعها في أي وقت.</p>
+      </li>
+
+      <li class="card">
+        <div class="card-top">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </span>
+        </div>
+        <h3>نقل ونسخ</h3>
+        <p>نقل البيانات بين الأجهزة وعمل نسخة احتياطية بسهولة قبل الصيانة.</p>
+      </li>
+
+      <li class="card">
+        <div class="card-top">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
+        </div>
+        <h3>فحص الجهاز</h3>
+        <p>قراءة حالة البطارية ومعلومات الجهاز وإصدار الفيرموير بسرعة.</p>
+      </li>
+
+      <li class="card">
+        <div class="card-top">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+          </span>
+        </div>
+        <h3>عرض الشاشة</h3>
+        <p>عرض شاشة موبايل العميل مباشرة على شاشة الكمبيوتر أثناء الشغل.</p>
+      </li>
+
+      <li class="card card-featured">
+        <div class="card-top">
+          <span class="icon-box" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+          <span class="badge">إدارة المحل</span>
+        </div>
+        <h3>شغل المحل وتقرير واتساب</h3>
+        <p>قايمة شغل منظمة لكل جهاز بالتكلفة والمدفوع والمتبقي، مع إمكانية إرسال تقرير جاهز للعميل على واتساب مباشرة من قايمة الشغل.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- بيظهر تلقائياً لو ضفت صور في مصفوفة SCREENSHOTS تحت -->
+  <section class="section" id="screenshots" aria-labelledby="screenshots-title" hidden>
+    <div class="section-head">
+      <h2 id="screenshots-title">لقطات من البرنامج</h2>
+    </div>
+    <div class="gallery" id="gallery-grid"></div>
+  </section>
+
+  <section class="section" id="start" aria-labelledby="start-title">
+    <div class="section-head">
+      <h2 id="start-title">إزاي تبدأ</h2>
+    </div>
+    <div class="panel">
+      <ol class="steps">
+        <li>
+          <span class="step-num" aria-hidden="true">1</span>
+          <div class="step-text">
+            <strong>نزّل البرنامج وسطّبه</strong>
+            <span>اختار ملف التثبيت (Setup .exe) أو النسخة المحمولة (Portable .zip) لو حابب تشغّله بدون تثبيت.</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">2</span>
+          <div class="step-text">
+            <strong>استورد ملف التفعيل</strong>
+            <span>افتح البرنامج واستورد ملف التفعيل الخاص بيك عشان تبدأ تستخدم كل الأدوات.</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">3</span>
+          <div class="step-text">
+            <strong>فعّل «تصحيح USB» ووصّل الموبايل</strong>
+            <span>من خيارات المطوّر على الموبايل فعّل USB Debugging ووصّله بالكمبيوتر ووافق على رسالة السماح.</span>
+          </div>
+        </li>
+      </ol>
+
+      <div class="activation">
+        <div class="activation-copy">
+          <strong>محتاج ملف التفعيل؟</strong>
+          <p id="activation-text">البرنامج يعمل بملف تفعيل خاص بكل جهاز. تواصل معنا للحصول على ملف التفعيل أو لأي استفسار عن التشغيل والتعريفات.</p>
+        </div>
+        <a class="btn-contact" id="contact-btn" href="#" target="_blank" rel="noopener" hidden>طلب ملف التفعيل</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="versions" aria-labelledby="versions-title">
+    <div class="section-head">
+      <h2 id="versions-title">سجل الإصدارات</h2>
+      <a class="section-link" id="versions-more" href="https://github.com/amgadelmalt-sudo/amgadtool-releases/releases" target="_blank" rel="noopener">عرض الكل على GitHub ↗</a>
+    </div>
+    <div class="panel">
+      <ul class="releases" id="releases-list">
+        <li class="release-item">
+          <div class="release-head">
+            <span class="release-ver">1.49.12</span>
+            <span class="badge">الأحدث</span>
+            <span class="release-date">24 ديسمبر 2026</span>
+          </div>
+          <p>أحدث إصدار منشور على GitHub — ملف التثبيت (243 MB) والنسخة المحمولة (529 MB).</p>
+        </li>
+        <li class="release-item">
+          <div class="release-head">
+            <span class="release-ver">1.49.7</span>
+            <span class="release-date">22 ديسمبر 2026</span>
+          </div>
+          <p>تقرير للعميل على واتساب من قايمة الشغل.</p>
+        </li>
+        <li class="release-item">
+          <div class="release-head">
+            <span class="release-ver">1.49.6</span>
+          </div>
+          <p>إصلاح فتح صفحة الحزم وتحسين شكل الجداول.</p>
+        </li>
+        <li class="release-item">
+          <div class="release-head">
+            <span class="release-ver">1.49.5</span>
+          </div>
+          <p>بروفايلات تعطيل الإعلانات، وبحث وتحديد متعدد.</p>
+        </li>
+      </ul>
+      <p class="release-note-muted" id="releases-footnote">توجد إصدارات وسيطة (1.49.9 – 1.49.11) منشورة بدون تفاصيل مكتوبة؛ تقدر تراجع كل الملفات من <a href="https://github.com/amgadelmalt-sudo/amgadtool-releases/releases" target="_blank" rel="noopener">صفحة الإصدارات على GitHub</a>.</p>
+    </div>
+  </section>
 </main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <strong dir="ltr">Amgad Tool</strong>
+      <span id="footer-ver"> · الإصدار 1.49.12</span>
+    </div>
+    <div class="footer-links">
+      <a id="footer-releases" href="https://github.com/amgadelmalt-sudo/amgadtool-releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
+      <a id="footer-contact" href="#" target="_blank" rel="noopener" hidden>التواصل والدعم</a>
+      <a href="#content">العودة للأعلى ↑</a>
+    </div>
+  </div>
+</footer>
+
 <script>
-// غيّر السطر ده بس: اسم حسابك / اسم ريبو الإصدارات (لازم يكون Public)
+// ==================== إعدادات سهلة التعديل ====================
+// 1) اسم حسابك / اسم ريبو الإصدارات (لازم يكون Public)
 const REPO = "amgadelmalt-sudo/amgadtool-releases";
 
-const page = `https://github.com/${REPO}/releases`;
-const $ = id => document.getElementById(id);
-// رابط تحميل مباشر احتياطي لو GitHub ما ردش
-$("setup").href = `${page}/download/v1.49.7/amgad-tool-1.49.7-setup.1.exe`;
+// 2) رابط التواصل لطلب ملف التفعيل (مثلاً: "https://wa.me/2010XXXXXXXX" أو رابط تليجرام)
+// سيبه فاضي "" لو مش عايز الزرار يظهر دلوقتي
+const CONTACT_URL = "";
+const CONTACT_LABEL = "تواصل على واتساب";
 
+// 3) اختياري: صور من البرنامج (ضع الصور في نفس المجلد واكتب اسم الملف والوصف)
+// مثال: { src: "shot-1.png", alt: "الواجهة الرئيسية", caption: "إزالة الإعلانات وفحص الجهاز" }
+const SCREENSHOTS = [];
+// ==============================================================
+
+const $ = id => document.getElementById(id);
+const releasesPage = `https://github.com/${REPO}/releases`;
+
+$("nav-github").href = releasesPage;
+$("all-releases-link").href = releasesPage;
+$("versions-more").href = releasesPage;
+$("footer-releases").href = releasesPage;
+
+// زر التواصل لملف التفعيل
+if (CONTACT_URL) {
+  $("contact-btn").href = CONTACT_URL;
+  $("contact-btn").textContent = CONTACT_LABEL;
+  $("contact-btn").hidden = false;
+  $("footer-contact").href = CONTACT_URL;
+  $("footer-contact").textContent = CONTACT_LABEL;
+  $("footer-contact").hidden = false;
+}
+
+// معرض الصور الاختياري
+if (Array.isArray(SCREENSHOTS) && SCREENSHOTS.length > 0) {
+  const grid = $("gallery-grid");
+  SCREENSHOTS.forEach(item => {
+    const fig = document.createElement("figure");
+    const img = document.createElement("img");
+    img.src = item.src;
+    img.alt = item.alt || item.caption || "لقطة من برنامج Amgad Tool";
+    img.loading = "lazy";
+    fig.appendChild(img);
+    if (item.caption) {
+      const cap = document.createElement("figcaption");
+      cap.textContent = item.caption;
+      fig.appendChild(cap);
+    }
+    grid.appendChild(fig);
+  });
+  $("screenshots").hidden = false;
+}
+
+// نسخ بصمة SHA-256
+document.querySelectorAll("[data-copy]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const target = $(btn.dataset.copy);
+    if (!target) return;
+    try {
+      await navigator.clipboard.writeText(target.textContent.trim());
+      const prev = btn.textContent;
+      btn.textContent = "تم النسخ";
+      setTimeout(() => { btn.textContent = prev; }, 1600);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+  });
+});
+
+// أدوات تنسيق
+const formatMB = bytes => {
+  if (!bytes || typeof bytes !== "number") return "";
+  return `${Math.round(bytes / (1024 * 1024))} MB`;
+};
+
+const formatArDate = iso => {
+  if (!iso) return "";
+  try {
+    return new Intl.DateTimeFormat("ar-EG", {
+      numberingSystem: "latn",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(new Date(iso));
+  } catch {
+    return iso.slice(0, 10);
+  }
+};
+
+const cleanDigest = digest => {
+  if (!digest || typeof digest !== "string") return "";
+  return digest.replace(/^sha256:/i, "").trim();
+};
+
+const HISTORICAL_NOTES = {
+  "1.49.7": "تقرير للعميل على واتساب من قايمة الشغل.",
+  "1.49.6": "إصلاح فتح صفحة الحزم وتحسين شكل الجداول.",
+  "1.49.5": "بروفايلات تعطيل الإعلانات، وبحث وتحديد متعدد."
+};
+
+const extractReleaseNote = (rel, ver) => {
+  if (HISTORICAL_NOTES[ver]) return HISTORICAL_NOTES[ver];
+  const body = (rel.body || "").trim();
+  if (!body) return "";
+  const lines = body
+    .split(/\r?\n/)
+    .map(l => l.replace(/^[\-*•#]+\s*/, "").trim())
+    .filter(l => l && l.toLowerCase() !== `amgad tool ${ver}`.toLowerCase() && l.toLowerCase() !== `v${ver}`.toLowerCase());
+  return lines.slice(0, 3).join(" · ");
+};
+
+// جلب أحدث إصدار تلقائياً من GitHub Releases
 fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
-  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(r => (r.ok ? r.json() : Promise.reject()))
   .then(rel => {
-    const find = end => rel.assets.find(a => a.name.endsWith(end));
-    const s = rel.assets.find(a => /-setup(\.\d+)?\.exe$/.test(a.name)), p = find("-portable.zip");
-    if (s) $("setup").href = s.browser_download_url;
-    if (p) { $("portable").href = p.browser_download_url; $("portable").hidden = false; }
-    $("ver").textContent = `الإصدار ${rel.tag_name.replace(/^v/,"")} لويندوز 64 بت. محتاج ملف تفعيل.`;
+    const assets = Array.isArray(rel.assets) ? rel.assets : [];
+    const ver = String(rel.tag_name || "").replace(/^v/, "");
+    const dateStr = formatArDate(rel.published_at);
+
+    const setup = assets.find(a => /-setup(\.\d+)?\.exe$/i.test(a.name));
+    const portable = assets.find(a => /-portable\.zip$/i.test(a.name));
+
+    if (setup) {
+      $("setup").href = setup.browser_download_url;
+      $("setup-filename").textContent = setup.name;
+      const sz = formatMB(setup.size);
+      $("setup-meta").textContent = sz ? `Setup .exe · ${sz}` : "Setup .exe";
+      const h = cleanDigest(setup.digest);
+      if (h) $("setup-hash").textContent = h;
+    }
+
+    if (portable) {
+      $("portable").href = portable.browser_download_url;
+      $("portable").hidden = false;
+      $("portable-filename").textContent = portable.name;
+      const sz = formatMB(portable.size);
+      $("portable-meta").textContent = sz ? `Portable .zip · ${sz}` : "Portable .zip";
+      const h = cleanDigest(portable.digest);
+      if (h) $("portable-hash").textContent = h;
+    }
+
+    if (ver) {
+      $("ver-pill").textContent = dateStr
+        ? `الإصدار ${ver} · ويندوز 64 بت · ${dateStr}`
+        : `الإصدار ${ver} · ويندوز 64 بت`;
+      $("ver").textContent = `الإصدار ${ver} لويندوز 10 / 11 (64\u00a0بت). البرنامج محتاج ملف تفعيل للعمل.`;
+      $("footer-ver").textContent = ` · الإصدار ${ver}`;
+    }
+
+    // تحديث أول عنصر في سجل الإصدارات لو صدر إصدار جديد أو اتضافت ملاحظات له على GitHub
+    const list = $("releases-list");
+    if (ver && list) {
+      const firstVer = list.querySelector(".release-ver")?.textContent?.trim();
+      const note = extractReleaseNote(rel, ver);
+      const szSetup = setup ? formatMB(setup.size) : "";
+      const szPort = portable ? formatMB(portable.size) : "";
+      const fallbackDesc = [
+        szSetup ? `ملف التثبيت (${szSetup})` : "",
+        szPort ? `النسخة المحمولة (${szPort})` : ""
+      ].filter(Boolean).join(" و");
+      const text = note || (fallbackDesc ? `أحدث إصدار منشور على GitHub — ${fallbackDesc}.` : "أحدث إصدار منشور على GitHub.");
+
+      if (firstVer !== ver) {
+        list.querySelectorAll(".badge").forEach(b => b.remove());
+        const li = document.createElement("li");
+        li.className = "release-item";
+
+        const head = document.createElement("div");
+        head.className = "release-head";
+        const vEl = document.createElement("span");
+        vEl.className = "release-ver";
+        vEl.textContent = ver;
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = "الأحدث";
+        head.append(vEl, badge);
+        if (dateStr) {
+          const dEl = document.createElement("span");
+          dEl.className = "release-date";
+          dEl.textContent = dateStr;
+          head.appendChild(dEl);
+        }
+
+        const p = document.createElement("p");
+        p.textContent = text;
+        li.append(head, p);
+        list.prepend(li);
+      } else if (note) {
+        const p = list.querySelector(".release-item p");
+        if (p) p.textContent = note;
+      }
+    }
   })
   .catch(() => {});
 </script>
